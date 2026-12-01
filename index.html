@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplikasi sederhana untuk mengelola stok dapur, jadwal memasak, tugas, dan patungan penghuni kontrakan.">
+  <title>DapurKita — Manajemen Dapur Kontrakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="DapurKita beranda">
+        <span class="brand-mark">dk</span>
+        <span><strong>DapurKita</strong><small>Ruang bersama, lebih tertata</small></span>
+      </a>
+
+      <div class="side-label">MENU UTAMA</div>
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-link" data-page="stok"><span class="nav-icon">▤</span>Stok makanan</button>
+        <button class="nav-link" data-page="jadwal"><span class="nav-icon">▦</span>Jadwal memasak</button>
+        <button class="nav-link" data-page="tugas"><span class="nav-icon">☷</span>Tugas dapur</button>
+        <button class="nav-link" data-page="patungan"><span class="nav-icon">◈</span>Patungan</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="house-card">
+          <div class="house-icon">⌂</div>
+          <div><strong>Kontrakan Aluuu</strong><small>4 penghuni aktif</small></div>
+          <span class="online-dot"></span>
+        </div>
+        <div class="profile">
+          <div class="avatar avatar-purple">A</div>
+          <div class="profile-info"><strong>Axell</strong><small>Ketua kontrakan</small></div>
+          <button class="icon-button" aria-label="Menu profil" title="Menu profil">•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuToggle" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbTitle">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button notification" aria-label="Notifikasi" title="Notifikasi">♧<i></i></button>
+          <div class="avatar avatar-purple">A</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">RABU, 2 DESEMBER 2026</p>
+              <h1>Selamat datang, Axell <span class="wave">✦</span></h1>
+              <p class="muted">Semua urusan dapur kontrakan, sekarang lebih mudah diatur.</p>
+            </div>
+            <button class="btn btn-primary" data-goto="patungan">＋ Catat pengeluaran</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span>Total bahan tersedia</span><span class="stat-icon mint">▤</span></div>
+              <div class="stat-number" id="statStock">12 <small>item</small></div>
+              <div class="stat-foot"><span class="trend positive">●</span> <span id="lowStockText">2 bahan hampir habis</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Jadwal memasak</span><span class="stat-icon lavender">▦</span></div>
+              <div class="stat-number" id="statSchedule">3 <small>jadwal</small></div>
+              <div class="stat-foot">Agenda yang akan datang</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Pengeluaran bulan ini</span><span class="stat-icon peach">◈</span></div>
+              <div class="stat-number" id="statExpense">Rp 450.000</div>
+              <div class="stat-foot">Total belanja bersama</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Penghuni aktif</span><span class="stat-icon blue">♧</span></div>
+              <div class="stat-number">4 <small>orang</small></div>
+              <div class="stat-foot"><span class="online-dot"></span> Semua anggota terdaftar</div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div><h2>Jadwal memasak</h2><p class="muted">Giliran dapur minggu ini</p></div>
+                <button class="text-button" data-goto="jadwal">Lihat semua →</button>
+              </div>
+              <div class="schedule-list" id="dashboardSchedule"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div><h2>Ringkasan patungan</h2><p class="muted">Pengeluaran bersama terbaru</p></div>
+                <button class="text-button" data-goto="patungan">Detail →</button>
+              </div>
+              <div class="balance-box">
+                <span class="balance-label">Total pengeluaran</span>
+                <strong id="dashboardExpense">Rp 450.000</strong>
+                <span class="balance-note">Periode bulan ini</span>
+              </div>
+              <div class="mini-transactions" id="dashboardTransactions"></div>
+            </article>
+          </div>
+          <article class="panel quick-panel">
+            <div class="panel-heading"><div><h2>Akses cepat</h2><p class="muted">Pilih aktivitas yang ingin dilakukan</p></div></div>
+            <div class="quick-actions">
+              <button class="quick-action" data-goto="stok"><span class="quick-icon mint">＋</span><span><strong>Tambah stok</strong><small>Catat bahan makanan</small></span><b>→</b></button>
+              <button class="quick-action" data-goto="jadwal"><span class="quick-icon lavender">▦</span><span><strong>Atur jadwal</strong><small>Jadwalkan giliran masak</small></span><b>→</b></button>
+              <button class="quick-action" data-goto="tugas"><span class="quick-icon peach">☷</span><span><strong>Bagi tugas</strong><small>Atur tugas dapur</small></span><b>→</b></button>
+            </div>
+          </article>
+        </section>
+
+        <section class="page" id="page-stok">
+          <div class="page-heading">
+            <div><p class="eyebrow">INVENTARIS DAPUR</p><h1>Stok makanan</h1><p class="muted">Pantau persediaan bahan makanan kontrakan.</p></div>
+            <button class="btn btn-primary" id="addStockBtn">＋ Tambah bahan</button>
+          </div>
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input id="stockSearch" type="search" placeholder="Cari bahan makanan..." aria-label="Cari bahan makanan"></label>
+            <select id="stockFilter" aria-label="Filter stok"><option value="all">Semua kondisi</option><option value="low">Hampir habis</option><option value="safe">Tersedia</option></select>
+          </div>
+          <article class="panel table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nama bahan</th><th>Kategori</th><th>Jumlah</th><th>Kondisi</th><th>Terakhir diperbarui</th><th>Aksi</th></tr></thead>
+                <tbody id="stockTable"></tbody>
+              </table>
+            </div>
+            <div class="empty-state hidden" id="stockEmpty">Bahan tidak ditemukan. Coba kata kunci lain.</div>
+          </article>
+        </section>
+
+        <section class="page" id="page-jadwal">
+          <div class="page-heading">
+            <div><p class="eyebrow">ROTASI PENGHUNI</p><h1>Jadwal memasak</h1><p class="muted">Atur giliran memasak agar kegiatan dapur lebih terkoordinasi.</p></div>
+            <button class="btn btn-primary" id="addScheduleBtn">＋ Tambah jadwal</button>
+          </div>
+          <div class="notice"><span>✦</span><div><strong>Giliran yang adil dimulai dari jadwal yang jelas.</strong><small>Pastikan setiap penghuni mendapatkan giliran.</small></div></div>
+          <div class="schedule-cards" id="scheduleCards"></div>
+        </section>
+
+        <section class="page" id="page-tugas">
+          <div class="page-heading">
+            <div><p class="eyebrow">KERJA SAMA PENGHUNI</p><h1>Tugas dapur</h1><p class="muted">Bagi pekerjaan dapur dan pantau status penyelesaiannya.</p></div>
+            <button class="btn btn-primary" id="addTaskBtn">＋ Tambah tugas</button>
+          </div>
+          <div class="task-summary" id="taskSummary"></div>
+          <div class="task-list" id="taskList"></div>
+        </section>
+
+        <section class="page" id="page-patungan">
+          <div class="page-heading">
+            <div><p class="eyebrow">KEUANGAN BERSAMA</p><h1>Patungan</h1><p class="muted">Catat pengeluaran dan hitung pembagian biaya secara transparan.</p></div>
+            <button class="btn btn-primary" id="addExpenseBtn">＋ Catat pengeluaran</button>
+          </div>
+          <div class="finance-summary">
+            <article class="stat-card"><div class="stat-top"><span>Total pengeluaran</span><span class="stat-icon peach">◈</span></div><div class="stat-number" id="expenseTotal">Rp 0</div><div class="stat-foot">Seluruh transaksi tercatat</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Rata-rata per orang</span><span class="stat-icon mint">♧</span></div><div class="stat-number" id="expensePerPerson">Rp 0</div><div class="stat-foot">Dibagi rata untuk 4 penghuni</div></article>
+          </div>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Riwayat transaksi</h2><p class="muted">Daftar pengeluaran kebutuhan bersama</p></div></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>Pengeluaran</th><th>Tanggal</th><th>Dibayar oleh</th><th>Jumlah</th><th>Aksi</th></tr></thead><tbody id="expenseTable"></tbody></table>
+            </div>
+            <div class="empty-state hidden" id="expenseEmpty">Belum ada transaksi. Tambahkan pengeluaran pertama.</div>
+          </article>
+          <article class="panel split-panel">
+            <div><h2>Perhitungan patungan</h2><p class="muted">Estimasi pembagian total pengeluaran secara rata.</p></div>
+            <div class="split-result"><span>Setiap penghuni membayar</span><strong id="splitAmount">Rp 0</strong><small>Axell · Habibi · Ahmad Rizqi · Ryfaathir</small></div>
+          </article>
+        </section>
+      </div>
+      <footer class="footer"><span>© 2026 DapurKita</span><span>Dibuat untuk hidup bersama yang lebih tertata <b>♥</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">DAPURKITA</p><h2 id="modalTitle">Tambah data</h2></div><button class="icon-button" id="closeModal" aria-label="Tutup dialog">✕</button></div>
+      <form id="modalForm">
+        <div id="modalFields"></div>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelModal">Batal</button><button type="submit" class="btn btn-primary" id="saveModal">Simpan</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
