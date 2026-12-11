@@ -1,0 +1,13 @@
+{
+  "name": "dapurkita/backend",
+  "description": "Backend REST API PHP OOP untuk DapurKita - Manajemen Dapur dan Patungan Anak Kontrakan",
+  "type": "project",
+  "require": {
+    "php": ">=8.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  }
+}

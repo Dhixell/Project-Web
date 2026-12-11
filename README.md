@@ -1,80 +1,181 @@
-# DapurKita — Manajemen Dapur dan Patungan Anak Kontrakan
+# DapurKita — Manajemen Dapur dan Patungan Anak Kontrakan (Tahap 3)
 
-Website front-end sederhana menggunakan **HTML, CSS, dan JavaScript murni** untuk memenuhi latihan Tahap 2 PJBL: perancangan UI, HTML semantik, responsive web design, DOM, dan event handling.
+Website manajemen dapur dan keuangan patungan penghuni kontrakan yang telah ditingkatkan dari **Tahap 2** (prototipe front-end `localStorage`) ke **Tahap 3 PJBL**: integrasi **REST API**, **JavaScript Asynchronous (Fetch API & Async/Await)**, **Backend PHP 8.2+ OOP**, dan **Database MySQL (PDO)**.
 
-## Cara menjalankan di VS Code
+---
 
-1. Ekstrak folder `manajemen-dapur-patungan`.
-2. Buka folder tersebut melalui VS Code (`File > Open Folder`).
-3. Buka `index.html`.
-4. Jalankan dengan ekstensi **Live Server** (klik kanan `index.html` → `Open with Live Server`), atau buka langsung `index.html` di browser.
-5. Tidak memerlukan `npm install`, framework, database, atau server backend.
+## Teknologi yang Digunakan
 
-## Fitur yang tersedia
+### Frontend
+- **HTML5** (elemen semantik & atribut aksesibilitas)
+- **CSS3** (CSS Grid, Flexbox, responsive breakpoints 1100px, 760px, 390px)
+- **JavaScript ES6+**
+- **Fetch API** & **Async/Await**
+- **AbortController** (penanganan timeout request)
+- **JSON**
 
-- Dashboard ringkasan stok, jadwal, penghuni, dan pengeluaran.
-- Stok makanan: tambah bahan, cari, filter kondisi, tambah jumlah (+1), dan hapus.
-- Jadwal memasak: tambah jadwal dan hapus jadwal.
-- Tugas dapur: tambah tugas, tandai selesai/belum, dan hapus.
-- Patungan: catat transaksi, hapus transaksi, hitung total, dan pembagian rata untuk empat penghuni.
-- Data disimpan di `localStorage` browser sehingga tetap ada saat halaman dimuat ulang pada browser yang sama.
+### Backend & Database
+- **PHP 8.2+** dengan konsep **Object-Oriented Programming (OOP)**
+- **Composer** (PSR-4 Autoloading)
+- **REST API** (JSON request/response & HTTP status code standar)
+- **MySQL** dengan **PDO (PHP Data Objects)** dan *prepared statements*
 
-## Struktur file
+---
+
+## Struktur Folder
 
 ```text
 manajemen-dapur-patungan/
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+├── README.md
+└── backend/
+    ├── composer.json
+    ├── config/
+    │   └── database.php
+    ├── database/
+    │   └── dapurkita.sql
+    ├── public/
+    │   ├── .htaccess
+    │   └── index.php
+    ├── routes/
+    │   └── api.php
+    └── src/
+        ├── Controllers/
+        │   ├── BaseController.php
+        │   ├── CookingScheduleController.php
+        │   ├── ExpenseController.php
+        │   ├── FoodStockController.php
+        │   └── KitchenTaskController.php
+        ├── Database/
+        │   └── Database.php
+        ├── Interfaces/
+        │   └── RepositoryInterface.php
+        └── Models/
+            ├── BaseModel.php
+            ├── CookingSchedule.php
+            ├── Expense.php
+            ├── FoodStock.php
+            └── KitchenTask.php
 ```
 
-## Struktur informasi / navigasi
+---
 
-- Dashboard
-- Stok makanan
-- Jadwal memasak
-- Tugas dapur
-- Patungan
+## Cara Instalasi
 
-## Implementasi HTML semantik
+1. Pastikan **XAMPP** (Apache & MySQL), **PHP 8.2+**, dan **Composer** sudah terpasang di komputer Anda.
+2. Buka folder `manajemen-dapur-patungan` di **VS Code**.
+3. Masuk ke folder `backend` dan generate autoload Composer:
+   ```bash
+   cd backend
+   composer dump-autoload
+   ```
 
-Dokumen menggunakan `header`, `nav`, `main`, `section`, `article`, `footer`, `form`, `label`, `table`, serta atribut aksesibilitas seperti `aria-label` dan `role`.
+---
 
-## Responsive web design
+## Cara Konfigurasi Database
 
-CSS menggunakan CSS Grid, Flexbox, dan media queries pada breakpoint 1100px, 760px, dan 390px. Uji pada lebar desktop dan smartphone.
+1. Jalankan layanan **MySQL** melalui **XAMPP Control Panel**.
+2. Buka **phpMyAdmin** (`http://localhost/phpmyadmin`).
+3. Buat database baru atau langsung impor file `backend/database/dapurkita.sql` (file SQL sudah menyertakan `CREATE DATABASE IF NOT EXISTS dapurkita_db`, struktur 5 tabel: `users`, `food_stocks`, `cooking_schedules`, `kitchen_tasks`, `expenses`, serta data awal).
+4. Jika konfigurasi MySQL Anda berbeda dari default XAMPP (`host: 127.0.0.1`, `port: 3306`, `user: root`, `password: ""`), sesuaikan file `backend/config/database.php` atau atur environment variable `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`.
 
-## Interaktivitas DOM dan event handling
+---
 
-- `click`: navigasi, membuka/menutup modal, tambah/hapus data.
-- `submit`: validasi dan penyimpanan formulir.
-- `input`: pencarian bahan makanan.
-- `change`: filter stok dan status tugas.
-- `localStorage`: menyimpan data di browser.
+## Cara Menjalankan Backend PHP & Frontend
 
-## Checklist Tahap 2
+### Opsi 1: PHP Built-in Server + VS Code Live Server (Direkomendasikan)
+1. Jalankan server API PHP dari folder `manajemen-dapur-patungan`:
+   ```bash
+   php -S localhost:8000 -t backend/public
+   ```
+2. Buka `index.html` di VS Code menggunakan ekstensi **Live Server** (`Open with Live Server`).
+3. Frontend akan otomatis berkomunikasi dengan `http://localhost:8000/api`.
 
-- [x] Wireframe/mockup awal: susunan dashboard, kartu statistik, navigasi, tabel, formulir, dan modal tercermin pada UI.
-- [x] HTML semantik: struktur halaman memakai elemen semantik.
-- [x] CSS responsif: layout menyesuaikan desktop dan mobile.
-- [x] Interaktivitas DOM: CRUD sederhana, pencarian, filter, checkbox, modal, dan kalkulasi.
-- [ ] Hasil uji UI: lakukan langkah uji berikut, lalu ambil screenshot browser sebagai bukti.
+### Opsi 2: XAMPP Apache
+1. Salin atau letakkan folder `manajemen-dapur-patungan` ke dalam `C:\xampp\htdocs\manajemen-dapur-patungan`.
+2. Jalankan **Apache** dan **MySQL** di XAMPP Control Panel.
+3. Akses `http://localhost/manajemen-dapur-patungan/` di browser.
 
-## Skenario uji UI (lakukan dan dokumentasikan)
+---
 
-1. Buka Dashboard dan pastikan ringkasan tampil.
-2. Buka Stok makanan → Tambah bahan → isi nama, kategori, jumlah, satuan → Simpan. Pastikan bahan muncul di tabel.
-3. Cari bahan melalui kolom pencarian dan coba filter “Hampir habis”.
-4. Tekan `+1` pada salah satu bahan. Pastikan jumlah bertambah.
-5. Buka Jadwal memasak → Tambah jadwal → simpan. Pastikan kartu jadwal muncul.
-6. Buka Tugas dapur → tandai salah satu tugas selesai. Pastikan status berubah.
-7. Buka Patungan → Catat pengeluaran. Pastikan total dan pembagian per orang berubah.
-8. Muat ulang browser. Pastikan data yang ditambahkan tetap tersimpan.
-9. Uji tampilan pada lebar desktop dan smartphone (gunakan DevTools → Toggle device toolbar).
+## Daftar Endpoint API
 
-**Bukti yang disarankan untuk proposal:** screenshot Dashboard desktop, Stok makanan setelah menambah bahan, Patungan setelah mencatat transaksi, dan tampilan mobile. Jangan tandai “Hasil uji UI” sebelum langkah pengujian benar-benar dilakukan.
+Semua endpoint mengirim dan menerima data berformat `application/json`.
 
-## Batasan prototipe
+### Food Stock
+| Method | Endpoint | Deskripsi |
+|---|---|---|
+| `GET` | `/api/food-stock` | Mengambil seluruh data stok makanan |
+| `POST` | `/api/food-stock` | Menambahkan bahan makanan baru |
+| `PUT` | `/api/food-stock/{id}` | Memperbarui data atau menambah jumlah (`{"increment": 1}`) |
+| `DELETE` | `/api/food-stock/{id}` | Menghapus bahan makanan |
 
-Ini adalah prototipe front-end untuk demonstrasi pembelajaran. Data disimpan secara lokal pada browser, belum tersinkron antarperangkat, belum memiliki autentikasi, database server, atau hak akses admin/penghuni yang sesungguhnya. Angka dan data awal merupakan data contoh dan dapat diubah.
+### Cooking Schedule
+| Method | Endpoint | Deskripsi |
+|---|---|---|
+| `GET` | `/api/schedules` | Mengambil seluruh jadwal memasak |
+| `POST` | `/api/schedules` | Menambahkan jadwal memasak baru |
+| `PUT` | `/api/schedules/{id}` | Memperbarui jadwal memasak |
+| `DELETE` | `/api/schedules/{id}` | Menghapus jadwal memasak |
+
+### Kitchen Tasks
+| Method | Endpoint | Deskripsi |
+|---|---|---|
+| `GET` | `/api/tasks` | Mengambil seluruh tugas dapur |
+| `POST` | `/api/tasks` | Menambahkan tugas dapur baru |
+| `PUT` | `/api/tasks/{id}` | Memperbarui status (`done`) atau detail tugas |
+| `DELETE` | `/api/tasks/{id}` | Menghapus tugas dapur |
+
+### Pooling (Patungan)
+| Method | Endpoint | Deskripsi |
+|---|---|---|
+| `GET` | `/api/expenses` | Mengambil seluruh transaksi & ringkasan pembagian rata |
+| `POST` | `/api/expenses` | Mencatat pengeluaran baru |
+| `DELETE` | `/api/expenses/{id}` | Menghapus transaksi pengeluaran |
+
+---
+
+## Cara Pengujian API
+
+Anda dapat menguji endpoint menggunakan `curl` atau Postman/Thunder Client setelah server PHP dan MySQL aktif:
+
+```bash
+# 1. Cek status API
+curl http://localhost:8000/api/health
+
+# 2. Ambil semua stok makanan
+curl http://localhost:8000/api/food-stock
+
+# 3. Tambah stok makanan
+curl -X POST http://localhost:8000/api/food-stock ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\":\"Tomat\",\"category\":\"Sayuran\",\"qty\":4,\"unit\":\"buah\"}"
+
+# 4. Tambah +1 stok berdasarkan ID
+curl -X PUT http://localhost:8000/api/food-stock/1 ^
+  -H "Content-Type: application/json" ^
+  -d "{\"increment\":1}"
+
+# 5. Hapus stok berdasarkan ID
+curl -X DELETE http://localhost:8000/api/food-stock/1
+```
+
+---
+
+## Penjelasan Implementasi PHP OOP
+
+Backend DapurKita dirancang menggunakan prinsip **Object-Oriented Programming (OOP)**:
+
+1. **Namespace & Composer PSR-4 Autoloading**  
+   Seluruh class berada di bawah namespace `App\*` (`App\Database`, `App\Interfaces`, `App\Models`, `App\Controllers`) dan dimuat otomatis oleh `backend/vendor/autoload.php`.
+2. **Interface (`RepositoryInterface`)**  
+   Mendefinisikan kontrak standar (`findAll`, `findById`, `create`, `update`, `delete`) agar seluruh Model memiliki antarmuka operasi data yang konsisten.
+3. **Inheritance (`BaseModel` & `BaseController`)**  
+   - `FoodStock`, `CookingSchedule`, `KitchenTask`, dan `Expense` mewarisi `BaseModel` sehingga logika umum seperti `findById()` dan `delete()` tidak ditulis berulang.
+   - Seluruh Controller mewarisi `BaseController` untuk penggunaan ulang `jsonResponse()`, `getJsonInput()`, dan `validateRequired()`.
+4. **Encapsulation & Constructor Dependency Injection**  
+   Properti sensitif seperti koneksi PDO (`private ?PDO $connection`, `protected PDO $db`) dan model di Controller (`private FoodStock $model`) disembunyikan dengan visibility `private`/`protected` dan disuntikkan melalui `__construct()`.
+5. **Keamanan Database (PDO Prepared Statements)**  
+   Seluruh query yang menerima input pengguna menggunakan *prepared statements* (`$this->db->prepare(...)` + `execute([...])`) untuk mencegah SQL Injection.

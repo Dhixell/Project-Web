@@ -53,6 +53,13 @@
       </header>
 
       <div class="content">
+        <div class="api-banner hidden" id="apiBanner" role="status" aria-live="polite">
+          <div class="api-banner-content">
+            <span class="spinner hidden" id="apiSpinner" aria-hidden="true"></span>
+            <span id="apiBannerText">Memuat data dari server...</span>
+          </div>
+          <button type="button" class="btn btn-secondary hidden" id="retryLoadBtn">Coba lagi</button>
+        </div>
         <section class="page active" id="page-dashboard">
           <div class="welcome-row">
             <div>
