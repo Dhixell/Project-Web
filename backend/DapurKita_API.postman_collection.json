@@ -1,0 +1,329 @@
+{
+  "info": {
+    "_postman_id": "dapurkita-tahap3-collection",
+    "name": "DapurKita REST API (Tahap 3)",
+    "description": "Koleksi lengkap endpoint REST API DapurKita: Food Stock, Cooking Schedules, Kitchen Tasks, Pooling (Expenses), dan Error Handling.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Health Check",
+      "item": [
+        {
+          "name": "Cek Status API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Food Stock",
+      "item": [
+        {
+          "name": "GET Semua Stok Makanan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/food-stock",
+              "host": ["{{baseUrl}}"],
+              "path": ["food-stock"]
+            }
+          }
+        },
+        {
+          "name": "POST Tambah Stok Makanan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tomat\",\n  \"category\": \"Sayuran\",\n  \"qty\": 5,\n  \"unit\": \"buah\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/food-stock",
+              "host": ["{{baseUrl}}"],
+              "path": ["food-stock"]
+            }
+          }
+        },
+        {
+          "name": "PUT Tambah +1 Stok",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"increment\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/food-stock/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["food-stock", "1"]
+            }
+          }
+        },
+        {
+          "name": "PUT Edit Detail Stok",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Beras Premium\",\n  \"category\": \"Sembako\",\n  \"qty\": 6,\n  \"unit\": \"kg\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/food-stock/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["food-stock", "1"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Hapus Stok Makanan",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/food-stock/7",
+              "host": ["{{baseUrl}}"],
+              "path": ["food-stock", "7"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Cooking Schedules",
+      "item": [
+        {
+          "name": "GET Semua Jadwal Memasak",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/schedules",
+              "host": ["{{baseUrl}}"],
+              "path": ["schedules"]
+            }
+          }
+        },
+        {
+          "name": "POST Tambah Jadwal Memasak",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-12\",\n  \"meal\": \"Soto Ayam\",\n  \"person\": \"Axell\",\n  \"time\": \"18:30\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/schedules",
+              "host": ["{{baseUrl}}"],
+              "path": ["schedules"]
+            }
+          }
+        },
+        {
+          "name": "PUT Edit Jadwal Memasak",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"meal\": \"Soto Ayam Spesial\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/schedules/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["schedules", "1"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Hapus Jadwal Memasak",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/schedules/4",
+              "host": ["{{baseUrl}}"],
+              "path": ["schedules", "4"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Kitchen Tasks",
+      "item": [
+        {
+          "name": "GET Semua Tugas Dapur",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks"]
+            }
+          }
+        },
+        {
+          "name": "POST Tambah Tugas Dapur",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Lap meja makan\",\n  \"person\": \"Habibi\",\n  \"due\": \"Besok\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks"]
+            }
+          }
+        },
+        {
+          "name": "PUT Tandai Tugas Selesai",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"done\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tasks/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks", "1"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Hapus Tugas Dapur",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tasks/5",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks", "5"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Pooling (Expenses)",
+      "item": [
+        {
+          "name": "GET Semua Pengeluaran & Patungan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expenses",
+              "host": ["{{baseUrl}}"],
+              "path": ["expenses"]
+            }
+          }
+        },
+        {
+          "name": "POST Catat Pengeluaran",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Galon Air\",\n  \"date\": \"2026-12-11\",\n  \"person\": \"Ryfaathir\",\n  \"amount\": 20000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/expenses",
+              "host": ["{{baseUrl}}"],
+              "path": ["expenses"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Hapus Pengeluaran",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expenses/3",
+              "host": ["{{baseUrl}}"],
+              "path": ["expenses", "3"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Error Handling",
+      "item": [
+        {
+          "name": "POST Validasi Kosong (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"category\": \"\",\n  \"qty\": 0,\n  \"unit\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/food-stock",
+              "host": ["{{baseUrl}}"],
+              "path": ["food-stock"]
+            }
+          }
+        },
+        {
+          "name": "DELETE ID Tidak Ada (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/food-stock/9999",
+              "host": ["{{baseUrl}}"],
+              "path": ["food-stock", "9999"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

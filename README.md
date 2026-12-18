@@ -1,24 +1,9 @@
-# DapurKita — Manajemen Dapur dan Patungan Anak Kontrakan (Tahap 3)
+# DapurKita — Manajemen Dapur dan Patungan Anak Kontrakan (Tahap 3 & Tahap 4)
 
-Website manajemen dapur dan keuangan patungan penghuni kontrakan yang telah ditingkatkan dari **Tahap 2** (prototipe front-end `localStorage`) ke **Tahap 3 PJBL**: integrasi **REST API**, **JavaScript Asynchronous (Fetch API & Async/Await)**, **Backend PHP 8.2+ OOP**, dan **Database MySQL (PDO)**.
-
----
-
-## Teknologi yang Digunakan
-
-### Frontend
-- **HTML5** (elemen semantik & atribut aksesibilitas)
-- **CSS3** (CSS Grid, Flexbox, responsive breakpoints 1100px, 760px, 390px)
-- **JavaScript ES6+**
-- **Fetch API** & **Async/Await**
-- **AbortController** (penanganan timeout request)
-- **JSON**
-
-### Backend & Database
-- **PHP 8.2+** dengan konsep **Object-Oriented Programming (OOP)**
-- **Composer** (PSR-4 Autoloading)
-- **REST API** (JSON request/response & HTTP status code standar)
-- **MySQL** dengan **PDO (PHP Data Objects)** dan *prepared statements*
+Website manajemen dapur dan keuangan patungan penghuni kontrakan yang mendukung:
+- **Frontend**: HTML5, CSS3, JavaScript ES6+, Fetch API, Async/Await, AbortController.
+- **Tahap 3 (`backend/`)**: Backend REST API **PHP 8.2+ OOP murni** + Composer PSR-4 Autoloading + PDO MySQL.
+- **Tahap 4 (`backend-laravel/`)**: Backend RESTful API menggunakan framework **Laravel 12** (MVC, Database Migration, Seeder, Eloquent ORM Model, API Controller, Routing `apiResource`, Validasi, dan CORS).
 
 ---
 
@@ -26,156 +11,105 @@ Website manajemen dapur dan keuangan patungan penghuni kontrakan yang telah diti
 
 ```text
 manajemen-dapur-patungan/
-├── index.html
-├── style.css
-├── script.js
+├── index.html                        # Frontend UI DapurKita
+├── style.css                         # Desain responsif
+├── script.js                         # Integrasi Fetch API + Async/Await
 ├── README.md
-└── backend/
-    ├── composer.json
-    ├── config/
-    │   └── database.php
+├── backend/                          # Backend Tahap 3 (PHP OOP Murni)
+│   ├── DapurKita_API.postman_collection.json
+│   ├── database/dapurkita.sql
+│   ├── public/index.php
+│   ├── routes/api.php
+│   └── src/ (Database, Interfaces, Models, Controllers)
+└── backend-laravel/                  # Backend Tahap 4 (Framework Laravel 12)
+    ├── app/
+    │   ├── Http/Controllers/Api/
+    │   │   ├── FoodStockController.php
+    │   │   ├── CookingScheduleController.php
+    │   │   ├── KitchenTaskController.php
+    │   │   └── ExpenseController.php
+    │   └── Models/
+    │       ├── User.php
+    │       ├── FoodStock.php
+    │       ├── CookingSchedule.php
+    │       ├── KitchenTask.php
+    │       └── Expense.php
+    ├── config/cors.php
     ├── database/
-    │   └── dapurkita.sql
-    ├── public/
-    │   ├── .htaccess
-    │   └── index.php
-    ├── routes/
-    │   └── api.php
-    └── src/
-        ├── Controllers/
-        │   ├── BaseController.php
-        │   ├── CookingScheduleController.php
-        │   ├── ExpenseController.php
-        │   ├── FoodStockController.php
-        │   └── KitchenTaskController.php
-        ├── Database/
-        │   └── Database.php
-        ├── Interfaces/
-        │   └── RepositoryInterface.php
-        └── Models/
-            ├── BaseModel.php
-            ├── CookingSchedule.php
-            ├── Expense.php
-            ├── FoodStock.php
-            └── KitchenTask.php
+    │   ├── migrations/
+    │   │   ├── 0001_01_01_000000_create_users_table.php
+    │   │   ├── 2026_12_18_000001_create_food_stocks_table.php
+    │   │   ├── 2026_12_18_000002_create_cooking_schedules_table.php
+    │   │   ├── 2026_12_18_000003_create_kitchen_tasks_table.php
+    │   │   └── 2026_12_18_000004_create_expenses_table.php
+    │   └── seeders/DatabaseSeeder.php
+    └── routes/api.php
 ```
 
 ---
 
-## Cara Instalasi
+## Cara Menjalankan Tahap 4 (Laravel REST API + Frontend)
 
-1. Pastikan **XAMPP** (Apache & MySQL), **PHP 8.2+**, dan **Composer** sudah terpasang di komputer Anda.
-2. Buka folder `manajemen-dapur-patungan` di **VS Code**.
-3. Masuk ke folder `backend` dan generate autoload Composer:
-   ```bash
-   cd backend
-   composer dump-autoload
+### 1. Siapkan Database MySQL
+1. Jalankan **MySQL** melalui **XAMPP Control Panel**.
+2. Buat database baru bernama `dapurkita_laravel_db` melalui phpMyAdmin (atau jalankan `CREATE DATABASE dapurkita_laravel_db;`).
+3. Konfigurasi koneksi di `backend-laravel/.env`:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=dapurkita_laravel_db
+   DB_USERNAME=root
+   DB_PASSWORD=
    ```
 
----
-
-## Cara Konfigurasi Database
-
-1. Jalankan layanan **MySQL** melalui **XAMPP Control Panel**.
-2. Buka **phpMyAdmin** (`http://localhost/phpmyadmin`).
-3. Buat database baru atau langsung impor file `backend/database/dapurkita.sql` (file SQL sudah menyertakan `CREATE DATABASE IF NOT EXISTS dapurkita_db`, struktur 5 tabel: `users`, `food_stocks`, `cooking_schedules`, `kitchen_tasks`, `expenses`, serta data awal).
-4. Jika konfigurasi MySQL Anda berbeda dari default XAMPP (`host: 127.0.0.1`, `port: 3306`, `user: root`, `password: ""`), sesuaikan file `backend/config/database.php` atau atur environment variable `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`.
-
----
-
-## Cara Menjalankan Backend PHP & Frontend
-
-### Opsi 1: PHP Built-in Server + VS Code Live Server (Direkomendasikan)
-1. Jalankan server API PHP dari folder `manajemen-dapur-patungan`:
-   ```bash
-   php -S localhost:8000 -t backend/public
-   ```
-2. Buka `index.html` di VS Code menggunakan ekstensi **Live Server** (`Open with Live Server`).
-3. Frontend akan otomatis berkomunikasi dengan `http://localhost:8000/api`.
-
-### Opsi 2: XAMPP Apache
-1. Salin atau letakkan folder `manajemen-dapur-patungan` ke dalam `C:\xampp\htdocs\manajemen-dapur-patungan`.
-2. Jalankan **Apache** dan **MySQL** di XAMPP Control Panel.
-3. Akses `http://localhost/manajemen-dapur-patungan/` di browser.
-
----
-
-## Daftar Endpoint API
-
-Semua endpoint mengirim dan menerima data berformat `application/json`.
-
-### Food Stock
-| Method | Endpoint | Deskripsi |
-|---|---|---|
-| `GET` | `/api/food-stock` | Mengambil seluruh data stok makanan |
-| `POST` | `/api/food-stock` | Menambahkan bahan makanan baru |
-| `PUT` | `/api/food-stock/{id}` | Memperbarui data atau menambah jumlah (`{"increment": 1}`) |
-| `DELETE` | `/api/food-stock/{id}` | Menghapus bahan makanan |
-
-### Cooking Schedule
-| Method | Endpoint | Deskripsi |
-|---|---|---|
-| `GET` | `/api/schedules` | Mengambil seluruh jadwal memasak |
-| `POST` | `/api/schedules` | Menambahkan jadwal memasak baru |
-| `PUT` | `/api/schedules/{id}` | Memperbarui jadwal memasak |
-| `DELETE` | `/api/schedules/{id}` | Menghapus jadwal memasak |
-
-### Kitchen Tasks
-| Method | Endpoint | Deskripsi |
-|---|---|---|
-| `GET` | `/api/tasks` | Mengambil seluruh tugas dapur |
-| `POST` | `/api/tasks` | Menambahkan tugas dapur baru |
-| `PUT` | `/api/tasks/{id}` | Memperbarui status (`done`) atau detail tugas |
-| `DELETE` | `/api/tasks/{id}` | Menghapus tugas dapur |
-
-### Pooling (Patungan)
-| Method | Endpoint | Deskripsi |
-|---|---|---|
-| `GET` | `/api/expenses` | Mengambil seluruh transaksi & ringkasan pembagian rata |
-| `POST` | `/api/expenses` | Mencatat pengeluaran baru |
-| `DELETE` | `/api/expenses/{id}` | Menghapus transaksi pengeluaran |
-
----
-
-## Cara Pengujian API
-
-Anda dapat menguji endpoint menggunakan `curl` atau Postman/Thunder Client setelah server PHP dan MySQL aktif:
-
+### 2. Jalankan Migration & Seeder Laravel
+Masuk ke folder `backend-laravel/` lalu jalankan:
 ```bash
-# 1. Cek status API
-curl http://localhost:8000/api/health
-
-# 2. Ambil semua stok makanan
-curl http://localhost:8000/api/food-stock
-
-# 3. Tambah stok makanan
-curl -X POST http://localhost:8000/api/food-stock ^
-  -H "Content-Type: application/json" ^
-  -d "{\"name\":\"Tomat\",\"category\":\"Sayuran\",\"qty\":4,\"unit\":\"buah\"}"
-
-# 4. Tambah +1 stok berdasarkan ID
-curl -X PUT http://localhost:8000/api/food-stock/1 ^
-  -H "Content-Type: application/json" ^
-  -d "{\"increment\":1}"
-
-# 5. Hapus stok berdasarkan ID
-curl -X DELETE http://localhost:8000/api/food-stock/1
+cd manajemen-dapur-patungan/backend-laravel
+php artisan migrate --seed
 ```
+
+### 3. Jalankan Server Laravel & Frontend
+1. Jalankan server API Laravel pada port `8000`:
+   ```bash
+   php artisan serve --port=8000
+   ```
+2. Jalankan frontend (buka `index.html` dengan **VS Code Live Server**, atau jalankan server lokal dari folder `manajemen-dapur-patungan/`):
+   ```bash
+   php -S localhost:5500
+   ```
+3. Akses website di `http://localhost:5500` — frontend otomatis terhubung ke REST API Laravel di `http://localhost:8000/api`.
 
 ---
 
-## Penjelasan Implementasi PHP OOP
+## Daftar Endpoint RESTful API (Tahap 3 & Tahap 4)
 
-Backend DapurKita dirancang menggunakan prinsip **Object-Oriented Programming (OOP)**:
+| Modul | Method | Endpoint | Controller Laravel |
+|---|---|---|---|
+| Health | `GET` | `/api/health` | Closure (`routes/api.php`) |
+| Food Stock | `GET` | `/api/food-stock` | `FoodStockController@index` |
+| Food Stock | `GET` | `/api/food-stock/{id}` | `FoodStockController@show` |
+| Food Stock | `POST` | `/api/food-stock` | `FoodStockController@store` |
+| Food Stock | `PUT` | `/api/food-stock/{id}` | `FoodStockController@update` |
+| Food Stock | `DELETE` | `/api/food-stock/{id}` | `FoodStockController@destroy` |
+| Cooking Schedule | `GET` | `/api/schedules` | `CookingScheduleController@index` |
+| Cooking Schedule | `GET` | `/api/schedules/{id}` | `CookingScheduleController@show` |
+| Cooking Schedule | `POST` | `/api/schedules` | `CookingScheduleController@store` |
+| Cooking Schedule | `PUT` | `/api/schedules/{id}` | `CookingScheduleController@update` |
+| Cooking Schedule | `DELETE` | `/api/schedules/{id}` | `CookingScheduleController@destroy` |
+| Kitchen Tasks | `GET` | `/api/tasks` | `KitchenTaskController@index` |
+| Kitchen Tasks | `GET` | `/api/tasks/{id}` | `KitchenTaskController@show` |
+| Kitchen Tasks | `POST` | `/api/tasks` | `KitchenTaskController@store` |
+| Kitchen Tasks | `PUT` | `/api/tasks/{id}` | `KitchenTaskController@update` |
+| Kitchen Tasks | `DELETE` | `/api/tasks/{id}` | `KitchenTaskController@destroy` |
+| Pooling (Expenses) | `GET` | `/api/expenses` | `ExpenseController@index` |
+| Pooling (Expenses) | `GET` | `/api/expenses/{id}` | `ExpenseController@show` |
+| Pooling (Expenses) | `POST` | `/api/expenses` | `ExpenseController@store` |
+| Pooling (Expenses) | `DELETE` | `/api/expenses/{id}` | `ExpenseController@destroy` |
 
-1. **Namespace & Composer PSR-4 Autoloading**  
-   Seluruh class berada di bawah namespace `App\*` (`App\Database`, `App\Interfaces`, `App\Models`, `App\Controllers`) dan dimuat otomatis oleh `backend/vendor/autoload.php`.
-2. **Interface (`RepositoryInterface`)**  
-   Mendefinisikan kontrak standar (`findAll`, `findById`, `create`, `update`, `delete`) agar seluruh Model memiliki antarmuka operasi data yang konsisten.
-3. **Inheritance (`BaseModel` & `BaseController`)**  
-   - `FoodStock`, `CookingSchedule`, `KitchenTask`, dan `Expense` mewarisi `BaseModel` sehingga logika umum seperti `findById()` dan `delete()` tidak ditulis berulang.
-   - Seluruh Controller mewarisi `BaseController` untuk penggunaan ulang `jsonResponse()`, `getJsonInput()`, dan `validateRequired()`.
-4. **Encapsulation & Constructor Dependency Injection**  
-   Properti sensitif seperti koneksi PDO (`private ?PDO $connection`, `protected PDO $db`) dan model di Controller (`private FoodStock $model`) disembunyikan dengan visibility `private`/`protected` dan disuntikkan melalui `__construct()`.
-5. **Keamanan Database (PDO Prepared Statements)**  
-   Seluruh query yang menerima input pengguna menggunakan *prepared statements* (`$this->db->prepare(...)` + `execute([...])`) untuk mencegah SQL Injection.
+---
+
+## Pengujian dengan Postman
+
+Impor file `backend/DapurKita_API.postman_collection.json` ke **Postman** untuk menguji seluruh endpoint CRUD dan error handling (`422` & `404`) secara langsung terhadap backend Tahap 3 maupun Tahap 4 (Laravel).
