@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/food-stock/1"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "increment": 1
+    }
+order: 3000

@@ -1,0 +1,4 @@
+$kind: collection
+description: "Koleksi lengkap endpoint REST API DapurKita: Food Stock, Cooking Schedules, Kitchen Tasks, Pooling (Expenses), dan Error Handling."
+variables:
+  baseUrl: http://localhost:8000/api

@@ -1,0 +1,18 @@
+$kind: http-request
+name: New Request
+url: http://127.0.0.1:8000/api/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Penghuni Test\",\r
+
+    \    \"email\": \"penghuni@example.com\",\r
+
+    \    \"password\": \"Password123\",\r
+
+    \    \"password_confirmation\": \"Password123\"\r
+
+    }"
+order: 5000

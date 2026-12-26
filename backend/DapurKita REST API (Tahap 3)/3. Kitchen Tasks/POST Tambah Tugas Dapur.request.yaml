@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/tasks"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Lap meja makan",
+      "person": "Habibi",
+      "due": "Besok"
+    }
+order: 2000

@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/schedules/4"
+method: DELETE
+order: 4000

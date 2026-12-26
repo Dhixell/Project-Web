@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/food-stock/1"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Beras Premium",
+      "category": "Sembako",
+      "qty": 6,
+      "unit": "kg"
+    }
+order: 4000

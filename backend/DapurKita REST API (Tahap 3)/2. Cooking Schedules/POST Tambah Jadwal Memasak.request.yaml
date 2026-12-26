@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/schedules"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "date": "2026-12-12",
+      "meal": "Soto Ayam",
+      "person": "Axell",
+      "time": "18:30"
+    }
+order: 2000

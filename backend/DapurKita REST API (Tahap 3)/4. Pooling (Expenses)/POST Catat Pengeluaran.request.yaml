@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/expenses"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Galon Air",
+      "date": "2026-12-11",
+      "person": "Ryfaathir",
+      "amount": 20000
+    }
+order: 2000

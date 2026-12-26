@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/logout
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{auth_secret_12io}}"
+order: 4000

@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/food-stock/9999"
+method: DELETE
+order: 2000

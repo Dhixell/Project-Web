@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/food-stock"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "",
+      "category": "",
+      "qty": 0,
+      "unit": ""
+    }
+order: 1000

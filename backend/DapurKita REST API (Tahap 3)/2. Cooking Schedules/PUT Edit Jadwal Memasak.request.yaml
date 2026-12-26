@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/schedules/1"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "meal": "Soto Ayam Spesial"
+    }
+order: 3000
