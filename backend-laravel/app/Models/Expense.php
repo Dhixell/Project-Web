@@ -13,6 +13,7 @@ class Expense extends Model
         'expense_date',
         'person',
         'amount',
+        'proof_file',
     ];
 
     protected $casts = [
@@ -28,6 +29,7 @@ class Expense extends Model
             'date' => $this->expense_date ? $this->expense_date->format('Y-m-d') : '',
             'person' => $this->person,
             'amount' => (int) $this->amount,
+            'proof_file' => $this->proof_file,
         ];
     }
 

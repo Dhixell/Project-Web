@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Expense;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 class ExpenseController extends Controller
@@ -82,6 +83,10 @@ class ExpenseController extends Controller
                 'success' => false,
                 'message' => 'Data pengeluaran tidak ditemukan.',
             ], 404);
+        }
+
+        if ($item->proof_file) {
+            Storage::disk('local')->delete($item->proof_file);
         }
 
         $item->delete();

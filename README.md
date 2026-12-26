@@ -4,10 +4,10 @@ Website manajemen dapur dan keuangan patungan penghuni kontrakan yang mendukung:
 - **Frontend**: HTML5, CSS3, JavaScript ES6+, Fetch API, Async/Await, AbortController.
 - **Tahap 3 (`backend/`)**: Backend REST API **PHP 8.2+ OOP murni** + Composer PSR-4 Autoloading + PDO MySQL.
 - **Tahap 4 (`backend-laravel/`)**: Backend RESTful API menggunakan framework **Laravel 12** (MVC, Database Migration, Seeder, Eloquent ORM Model, API Controller, Routing `apiResource`, Validasi, CORS).
-- **Autentikasi, RBAC & Upload File (`backend-laravel/`)**:
-  - Autentikasi berbasis token menggunakan **Laravel Sanctum** (`register`, `login`, `logout`, `me`).
-  - Pembatasan hak akses berbasis role (**RBAC**) melalui middleware `CheckRole` (`Admin` & `Penghuni`).
-  - **Upload, Download, dan Hapus Bukti Pembayaran Patungan** secara aman menggunakan Laravel Storage (`local` private disk) dengan validasi tipe file (`jpg`, `jpeg`, `png`, `pdf`) dan ukuran maksimal `2 MB`.
+- **Tahap 5 & 6 (Integrasi Frontend + Autentikasi, RBAC & Upload File)**:
+  - Autentikasi berbasis token menggunakan **Laravel Sanctum** (`register`, `login`, `logout`, `me`) terintegrasi langsung dengan halaman **Login / Register** dan penyimpanan token di `localStorage` pada frontend.
+  - Pembatasan hak akses berbasis role (**RBAC**) melalui middleware `CheckRole` (`Admin` & `Penghuni`) sekaligus penyesuaian tampilan UI frontend (mode baca untuk `Penghuni`, CRUD penuh + upload/hapus bukti untuk `Admin`).
+  - **Upload, Download, dan Hapus Bukti Pembayaran Patungan** secara aman dari UI Patungan menggunakan Laravel Storage (`local` private disk) dengan validasi tipe file (`jpg`, `jpeg`, `png`, `pdf`) dan ukuran maksimal `2 MB`.
 
 ---
 

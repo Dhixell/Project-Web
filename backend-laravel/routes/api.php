@@ -30,36 +30,34 @@ Route::middleware('auth:sanctum')->group(function () {
         ]);
     });
 
+    // Admin & Penghuni: melihat data & bukti pembayaran
+    Route::get('/food-stock', [FoodStockController::class, 'index']);
+    Route::get('/schedules', [CookingScheduleController::class, 'index']);
+    Route::get('/tasks', [KitchenTaskController::class, 'index']);
+    Route::get('/expenses', [ExpenseController::class, 'index']);
     Route::get('/expenses/{expense}/proof', [
         ExpenseProofController::class,
         'view',
     ]);
-
-    Route::delete('/expenses/{expense}/proof', [
-        ExpenseProofController::class,
-        'delete',
-    ]);
 });
 
-// Admin: seluruh CRUD
+// Admin: kelola CRUD penuh & upload/hapus bukti pembayaran
 Route::middleware(['auth:sanctum', 'role:Admin'])->group(function () {
-    Route::apiResource('food-stock', FoodStockController::class);
-    Route::apiResource('schedules', CookingScheduleController::class);
-    Route::apiResource('tasks', KitchenTaskController::class);
-
+    Route::apiResource('food-stock', FoodStockController::class)
+        ->only(['show', 'store', 'update', 'destroy']);
+    Route::apiResource('schedules', CookingScheduleController::class)
+        ->only(['show', 'store', 'update', 'destroy']);
+    Route::apiResource('tasks', KitchenTaskController::class)
+        ->only(['show', 'store', 'update', 'destroy']);
     Route::apiResource('expenses', ExpenseController::class)
-        ->only(['index', 'show', 'store', 'destroy']);
+        ->only(['show', 'store', 'destroy']);
 
     Route::post('/expenses/{expense}/proof', [
         ExpenseProofController::class,
         'upload',
     ]);
-});
-
-// Penghuni: hanya melihat data
-Route::middleware(['auth:sanctum', 'role:Penghuni'])->group(function () {
-    Route::get('/food-stock', [FoodStockController::class, 'index']);
-    Route::get('/schedules', [CookingScheduleController::class, 'index']);
-    Route::get('/tasks', [KitchenTaskController::class, 'index']);
-    Route::get('/expenses', [ExpenseController::class, 'index']);
+    Route::delete('/expenses/{expense}/proof', [
+        ExpenseProofController::class,
+        'delete',
+    ]);
 });
